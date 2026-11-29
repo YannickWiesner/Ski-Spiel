@@ -8,11 +8,12 @@ Läuft am PC und im Handy-Browser. Einzelspieler gegen Bots oder Multiplayer (bi
 - Alle starten gleichzeitig – die **Startplätze werden jede Runde ausgelost**.
 - Nach jeder Runde:
   - 🏗️ **Platz 1** wählt eins von 3 Streckenteilen und **fügt es an einer beliebigen Stelle ein** – die Piste wird länger.
-  - 🎁 **Platz 2** platziert danach **3 Items/Hindernisse** (je eins aus 3 Vorschlägen) irgendwo auf der Piste.
+  - 🎁 **Platz 2** platziert **Items** (Standard 2) und 🚧 **Platz 3** platziert **Hindernisse** (Standard 2) – gleichzeitig, je eins aus 3 Vorschlägen. Bei nur 2 Spielern macht Platz 2 beides.
 - **Hindernisse bleiben liegen**, **Items gibt es nur eine Runde** – danach müssen neue platziert werden.
 - Manche Streckenteile haben **keine Absperrung** (gelbe ⚠-Schilder, auf der Minikarte orange). Wer dort runterfällt, ist für die Runde raus und fährt in der nächsten wieder mit.
 - Im Startbildschirm stellt man ein, wie viele Streckenteile gebaut werden (3–30). Sind alle verbaut, kommt der Endstand.
 - Punkte pro Runde: 3 / 2 / 1. Abgestürzt = 0. Nach dem ersten Zieleinlauf haben die anderen noch 20 s.
+- An der Bande prallt man ab statt hängenzubleiben.
 - In andere Fahrer kann man nicht reinfahren – außer mit Bier, dann rempelt man sie um.
 
 ## Steuerung
@@ -27,6 +28,7 @@ Der Fahrer fährt immer in die **zuletzt gedrückte** Richtung. Auf dem Handy gi
 
 ## Streckenteile
 Gerade · Links-/Rechtskurve · Scharfe Kurve (mit Rampe abkürzen!) · Schlangenlinie · Zickzack · Engpass · Weite Piste · Steilhang · Schanzen-Lücke · **Riesenschanze** (nur mit Vollgas) · Eispassage · Buckelpiste · **Gabelung** (Abgrund in der Mitte) · **Hüttengaudi** (Après-Ski-Hütte mittig) · **Tunnel** (stockdunkel) – viele davon mit oder ohne Absperrung.
+**Bewegliche Teile:** Wackelbrücke (schwingt hin und her, oft ohne Absperrung), Gummipiste (wird breit und schmal), Wanderkurve (die Kurve wandert). **Verrückte Kurven:** Serpentinen, Riesenbogen. **Teilen & wieder zusammenführen:** Gabelung, Abkürzung (schmaler + breiter Weg), Dreispur.
 Neue Teile können **überall eingefügt** werden – der Rest der Strecke rückt automatisch nach, inklusive aller Hindernisse.
 
 ## Einstellungen (⚙)
@@ -39,10 +41,11 @@ Jedes Rennen gibt XP (Platzierung, Zieleinlauf, Sieg, Gesamtsieg). Ränge: Piste
 Baum, Felsen, Ski-Paar, verletzter Skifahrer (Sturz) · Schneemann, Busch (bremsen) · **Loch** (reinfallen = raus, drüberspringen geht) · **Rampe** (Sprung – über Löcher, Lücken oder quer über den Abgrund abkürzen) · **Booster** (Turbo).
 
 ## Neu: Bär & Skilift (Hindernisse)
+- 🕳️ **Gletscherspalte** – quer über die Piste, nur mit Sprung zu schaffen. 🛷 **Schanze + Loch** – Rampe mit Loch direkt dahinter (Rampen kann man auch einzeln vor Löcher setzen).
 - 🐻 **Bär** – läuft langsam von rechts nach links über die Piste. Zusammenstoß = Sturz.
-- 🚡 **Skilift** – Gondeln fahren quer über die Piste. Wer reinfährt, wird kurz mitgenommen (die Rüstung schützt davor).
+- 🚡 **Skilift** – Gondeln fahren quer über die Piste. Beim Platzieren lässt er sich drehen (Knöpfe ↺ ↻ oder Taste R, −60° bis +60°). Wer reinfährt, wird kurz mitgenommen (die Rüstung schützt davor).
 
-## Items (nur eine Runde)
+## Items (nur eine Runde, jedes kann nur EIN Spieler einsammeln)
 - 🗡️ **Lanze** – Leertaste, wenn ein Gegner ganz nah ist: Er wird aufgespießt und kurz mitgenommen
 - 🛡️ **Rüstung** – schützt vor einem Angriff (Rempler, Angel, Lanze, Verdreher, Ball, Gondel). Eine neue gibt es erst, wenn die alte weg ist
 - 🏐 **Luftball** – Gegner, in die du reinfährst, werden einmal weggebounct; schützt auch vor Hindernissen
