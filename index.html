@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#29366f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Schussfahrt – Pixel-Ski-Rennen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #29366f;
+    font-family: 'VT323', ui-monospace, monospace; font-size: 20px; color: #1a1c2c;
+    user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+    image-rendering: pixelated; image-rendering: crisp-edges; }
+  .hidden { display: none !important; }
+  .px { font-family: 'Press Start 2P', ui-monospace, monospace; }
+  img.spr { image-rendering: pixelated; vertical-align: middle; }
+
+  .screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 14px; background: rgba(41,54,111,.55); overflow-y: auto; z-index: 20; }
+  .card { background: #f4f4f4; border: 4px solid #1a1c2c; box-shadow: 6px 6px 0 #1a1c2c; padding: 18px;
+    width: 100%; max-width: 440px; margin: auto; }
+  h1 { font-family: 'Press Start 2P', monospace; font-size: 22px; margin: 6px 0 6px; color: #29366f; letter-spacing: 1px; }
+  h2 { font-family: 'Press Start 2P', monospace; font-size: 15px; margin: 0 0 12px; line-height: 1.5; }
+  h3 { font-family: 'Press Start 2P', monospace; font-size: 11px; margin: 14px 0 6px; color: #566c86; }
+  .sub { margin: 0 0 12px; color: #566c86; line-height: 1.1; }
+  .titleRow { display: flex; align-items: center; gap: 12px; }
+  label { display: block; margin-bottom: 8px; }
+  input, select { font-family: 'VT323', monospace; font-size: 22px; padding: 4px 8px; border: 3px solid #1a1c2c;
+    width: 100%; background: #fff; color: #1a1c2c; border-radius: 0; }
+  input:focus, select:focus { outline: none; background: #fffbe6; }
+  button { font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.4; border: 3px solid #1a1c2c;
+    box-shadow: 3px 3px 0 #1a1c2c; padding: 10px 12px; cursor: pointer; background: #c9d8ea; color: #1a1c2c;
+    width: 100%; margin: 5px 0; border-radius: 0; }
+  button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1a1c2c; }
+  button.primary { background: #38b764; color: #f4f4f4; }
+  button.warn { background: #ef7d57; color: #fff; }
+  button.ghost { background: transparent; box-shadow: none; border-color: transparent; color: #566c86; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  .row > input, .row > select { margin: 0; flex: 1; min-width: 0; }
+  .row > button { width: auto; white-space: nowrap; margin: 0; }
+  .row > span { white-space: nowrap; }
+  hr { border: 0; border-top: 3px dashed #c9d8ea; margin: 12px 0; }
+  .help { color: #566c86; margin-top: 10px; line-height: 1.05; font-size: 18px; }
+  .msg { color: #b13e53; margin-top: 8px; min-height: 1em; }
+  .invite { background: #ffcd75; border: 3px solid #1a1c2c; padding: 8px 10px; margin-bottom: 10px; }
+  .invite p { margin: 0 0 4px; }
+  .code { font-family: 'Press Start 2P', monospace; font-size: 30px; letter-spacing: 4px; text-align: center; color: #3b5dc9; margin: 6px 0; }
+  .codeLabel { text-align: center; color: #566c86; }
+  ul.plist, ol.plist { list-style: none; padding: 0; margin: 10px 0; }
+  .plist li { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: #fff; border: 2px solid #1a1c2c; margin-bottom: 5px; font-size: 22px; }
+  .dot { width: 14px; height: 14px; flex: none; border: 2px solid #1a1c2c; }
+  .tag { color: #566c86; margin-left: auto; font-size: 18px; }
+  .pts { margin-left: auto; font-family: 'Press Start 2P', monospace; font-size: 11px; color: #3b5dc9; }
+  .card.wide { max-width: 560px; }
+  .rankBox { border: 3px solid #1a1c2c; padding: 6px 8px; margin: 4px 0 8px; background: #fff; display: flex; align-items: center; gap: 8px; }
+  .rankBox .bar { flex: 1; height: 10px; border: 2px solid #1a1c2c; background: #e6eef7; }
+  .rankBox .bar i { display: block; height: 100%; background: #38b764; }
+  .rk { font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 3px 4px; color: #1a1c2c; border: 2px solid #1a1c2c; white-space: nowrap; }
+  .cfgSum { flex: 1; white-space: normal !important; color: #566c86; line-height: 1; }
+  .sGroup { margin: 10px 0; }
+  .sGroup h3 { margin: 6px 0; }
+  .sRow { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  .sRow label { flex: 1; margin: 0; }
+  .sRow input[type=range] { flex: 1.2; padding: 0; border: 0; background: transparent; accent-color: #3b5dc9; }
+  .sRow select { flex: 0 0 90px; width: 90px; }
+  .sRow .val { width: 58px; text-align: right; font-family: 'Press Start 2P', monospace; font-size: 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: flex; align-items: center; gap: 4px; border: 2px solid #1a1c2c; padding: 2px 6px; background: #fff; cursor: pointer; font-size: 19px; }
+  .chip input { width: auto; margin: 0; }
+  .settingsInfo { background: #e6eef7; border: 2px solid #1a1c2c; padding: 4px 8px; }
+
+  #hud { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start;
+    padding: calc(8px + env(safe-area-inset-top)) 8px 0; pointer-events: none; z-index: 10; }
+  .hudBox { background: rgba(26,28,44,.8); color: #f4f4f4; border: 3px solid #f4f4f4; padding: 4px 8px; line-height: 1; font-size: 20px; }
+  #hudTime { font-family: 'Press Start 2P', monospace; font-size: 13px; margin-bottom: 4px; }
+  #hudRight { text-align: right; margin-right: 46px; }
+  #btnQuit { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 8px; width: 38px; height: 38px; padding: 0; margin: 0;
+    background: rgba(26,28,44,.8); color: #f4f4f4; border-color: #f4f4f4; box-shadow: none; z-index: 11; font-size: 12px; }
+  #itemSlot { position: fixed; left: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 12; pointer-events: none;
+    display: flex; align-items: center; gap: 8px; background: rgba(26,28,44,.8); border: 3px solid #f4f4f4; color: #f4f4f4; padding: 6px 10px; }
+  #itemSlot .box { width: 44px; height: 44px; background: #29366f; border: 3px solid #ffcd75; display: flex; align-items: center; justify-content: center; }
+  #bigText { position: fixed; top: 30%; left: 0; right: 0; text-align: center; font-family: 'Press Start 2P', monospace; font-size: 46px;
+    color: #ffcd75; text-shadow: 4px 4px 0 #1a1c2c, -2px -2px 0 #1a1c2c, 2px -2px 0 #1a1c2c, -2px 2px 0 #1a1c2c; pointer-events: none; z-index: 12; line-height: 1.3; padding: 0 10px; }
+  #bigText small { display: block; font-size: 13px; color: #f4f4f4; }
+  #banner { position: fixed; top: calc(64px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #f4f4f4;
+    border: 3px solid #1a1c2c; box-shadow: 4px 4px 0 #1a1c2c; padding: 6px 12px; max-width: 92vw; text-align: center; pointer-events: none; z-index: 12; font-size: 21px; line-height: 1.05; }
+  #toast { position: fixed; bottom: 30%; left: 50%; transform: translateX(-50%); background: #1a1c2c; color: #f4f4f4; border: 3px solid #f4f4f4;
+    padding: 5px 12px; pointer-events: none; z-index: 30; max-width: 90vw; text-align: center; font-size: 21px; }
+
+  #touch { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 8px calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; z-index: 15; }
+  #touch button { height: 74px; margin: 0; font-size: 22px; background: rgba(244,244,244,.6); color: #1a1c2c; touch-action: none; box-shadow: 3px 3px 0 rgba(26,28,44,.7); }
+  #touch button.active { background: rgba(255,205,117,.9); }
+  #touch .tItem, #touch .tBrake { height: 46px; font-size: 10px; }
+  #touch .tItem { grid-column: 1; background: rgba(167,240,112,.75); display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #touch .tItem.empty { opacity: .35; }
+  #touch .tBrake { grid-column: 2; }
+  #touch .tLeft { grid-column: 1; }
+
+  #build { position: fixed; left: 0; right: 0; top: 0; padding: calc(8px + env(safe-area-inset-top)) 8px 0; display: flex; justify-content: center; pointer-events: none; z-index: 18; }
+  #buildPanel { pointer-events: auto; max-width: 560px; padding: 12px 14px; }
+  #buildHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.5; }
+  #buildTimer { color: #b13e53; }
+  #buildSub { color: #566c86; margin-top: 4px; line-height: 1.05; }
+  #buildCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .opt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; margin: 0; background: #fff; font-family: 'VT323', monospace; font-size: 19px; line-height: .95; }
+  .opt .nm { font-family: 'Press Start 2P', monospace; font-size: 8px; line-height: 1.4; }
+  .opt .ds { color: #566c86; font-size: 16px; }
+  .opt .kd { font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 2px 4px; color: #fff; }
+  .kd.h { background: #b13e53; } .kd.i { background: #38b764; } .kd.warn { background: #ef7d57; }
+  #buildBar { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #buildBar span { flex: 1 1 100%; color: #29366f; line-height: 1.05; }
+  #buildBar button { width: auto; flex: 1; margin: 0; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hudBox"><div id="hudTime">0.00</div><div id="hudRank"></div></div>
+  <div class="hudBox" id="hudRight"><div id="hudRound"></div><div id="hudSpeed"></div></div>
+</div>
+<div id="itemSlot" class="hidden"><div class="box" id="itemBox"></div><div id="itemHint">LEERTASTE</div></div>
+<button id="btnQuit" class="hidden" title="Menü">X</button>
+<div id="bigText" class="hidden"></div>
+<div id="banner" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<div id="touch" class="hidden">
+  <button class="tItem empty" id="tItem">ITEM</button>
+  <button class="tBrake" data-dir="brake">▲ BREMSE</button>
+  <button class="tLeft" data-dir="left">◀</button>
+  <button class="tDown" data-dir="down">▼</button>
+  <button class="tRight" data-dir="right">▶</button>
+</div>
+
+<div id="build" class="hidden">
+  <div id="buildPanel" class="card">
+    <div id="buildHead"><span id="buildTitle"></span><span id="buildTimer"></span></div>
+    <div id="buildSub"></div>
+    <div id="buildCards"></div>
+    <div id="buildBar" class="hidden"></div>
+  </div>
+</div>
+
+<!-- Hauptmenü -->
+<div id="menu" class="screen">
+  <div class="card">
+    <div class="titleRow"><span id="logoImg"></span><div><h1>SCHUSS<br>FAHRT</h1></div></div>
+    <p class="sub">Pixel-Ski-Rennen: Wer gewinnt, baut die Piste weiter – wer Zweiter wird, verteilt die Items.</p>
+    <label>Dein Name <input id="inName" maxlength="12" placeholder="z. B. Yannick" autocomplete="off"></label>
+    <div id="joinBox" class="invite hidden">
+      <p>Einladung in Raum <b id="joinCodeLabel"></b></p>
+      <button id="btnJoinInvite" class="primary">Raum beitreten</button>
+    </div>
+    <div id="rankBox" class="rankBox"></div>
+    <div class="row"><span id="cfgSummary" class="cfgSum"></span><button id="btnSettings">⚙ Einstellungen</button></div>
+    <div class="row"><span>Bots:</span><select id="selBots"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+    <button id="btnSolo" class="primary">Einzelspieler</button>
+    <hr>
+    <button id="btnHost">Raum erstellen</button>
+    <div class="row"><input id="inCode" placeholder="RAUMCODE" maxlength="5" autocomplete="off" style="text-transform:uppercase"><button id="btnJoin">Beitreten</button></div>
+    <div class="help">
+      ← → schräg fahren · ↓ Schuss · ↑ bremsen · LEERTASTE Item benutzen.<br>
+      Der Fahrer fährt immer in die zuletzt gedrückte Richtung.
+    </div>
+    <div id="menuMsg" class="msg"></div>
+    <hr>
+    <div class="row"><span class="cfgSum">Spiel-Link: <b id="gameLinkLabel"></b></span><button id="btnShareGame">Teilen</button></div>
+  </div>
+</div>
+
+<!-- Einstellungen -->
+<div id="settings" class="screen hidden">
+  <div class="card wide">
+    <h2>⚙ EINSTELLUNGEN</h2>
+    <div id="settingsBody"></div>
+    <div class="row"><button id="btnCfgReset">Standard</button><button id="btnCfgClose" class="primary">Fertig</button></div>
+  </div>
+</div>
+
+<!-- Lobby -->
+<div id="lobby" class="screen hidden">
+  <div class="card">
+    <h2>LOBBY</h2>
+    <div class="codeLabel">Raumcode</div>
+    <div id="lobbyCode" class="code"></div>
+    <div class="row"><input id="lobbyLink" readonly><button id="btnCopy">Teilen</button></div>
+    <ul id="lobbyPlayers" class="plist"></ul>
+    <div id="lobbySettings" class="settingsInfo"></div>
+    <div id="hostCtrls">
+      <div class="row"><button id="btnAddBot">+ Bot</button><button id="btnLobbySettings">⚙ Einstellungen</button></div>
+      <button id="btnStart" class="primary">Rennen starten</button>
+    </div>
+    <p id="lobbyWait" class="sub hidden">Warte auf den Host …</p>
+    <button id="btnLeave" class="ghost">Verlassen</button>
+  </div>
+</div>
+
+<!-- Ergebnis -->
+<div id="result" class="screen hidden">
+  <div class="card">
+    <h2 id="resTitle"></h2>
+    <ol id="resList" class="plist"></ol>
+    <h3>GESAMTPUNKTE</h3>
+    <ul id="resScores" class="plist"></ul>
+    <p id="resNext" class="sub"></p>
+    <button id="btnNewGame" class="primary hidden">Neues Spiel</button>
+    <button id="btnResMenu" class="ghost hidden">Zum Menü</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
